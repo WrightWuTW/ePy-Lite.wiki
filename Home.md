@@ -13,7 +13,7 @@ Welcome to the ePy-Lite wiki!
 * 兩組 UART
 * RTC 功能
 * 三組硬體 I2C
-單色LED x 3 (R /Y /G)
+* 單色LED x 3 (R /Y /G)
 
 # 韌體　
 * Micropython 直譯器
