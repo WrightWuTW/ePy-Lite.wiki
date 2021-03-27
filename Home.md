@@ -1,7 +1,7 @@
 Welcome to the ePy-Lite wiki!
 # ePy-Lite 
 台灣汯鉅科技 自主研發的一款 自帶** Micropython** 直譯器電路板
-
+![](https://github.com/WrightWuTW/ePy-Lite/blob/main/board_img/ePy-Lite_Board.jpg)
 # ### 硬體
 * MCU　Cortex M4F 192MHz M482
 * BLE5.0 藍芽模組
@@ -25,5 +25,5 @@ Welcome to the ePy-Lite wiki!
 # 軟體搭配
 * Windows7/8/10  PyCode Editor
 * iPad平板 APP PyCode Editor (OS版本需大於 iOS 10.0) 
-* Amdroid 平板 PyCode Editor (OS版本需大於 7.0
+* Amdroid 平板 PyCode Editor (OS版本需大於 7.0)
 
