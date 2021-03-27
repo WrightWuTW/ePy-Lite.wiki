@@ -7,13 +7,14 @@ Welcome to the ePy-Lite wiki!
 * BLE5.0 藍芽模組
 * SPI Flash 8M Byte
 * USB 1.1FS 裝置
-* WS2812 RGB LED 連頭
+* WS2812 RGB LED 連接頭
 * 四路PWM
-* 四路 PWM Servo
+* 可驅動四路 PWM Servo
 * 兩組 UART
 * RTC 功能
 * 三組硬體 I2C
 * 單色LED x 3 (R /Y /G)
+* 單一Key
 
 # 韌體　
 * Micropython 直譯器
