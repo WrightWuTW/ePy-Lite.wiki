@@ -1,6 +1,6 @@
 Welcome to the ePy-Lite wiki!
 # ePy-Lite 
-台灣汯鉅科技 自主研發的一款 自帶** Micropython** 直譯器電路板
+台灣汯鉅科技 自主研發的一款 自帶Micropython直譯器電路板
 ![](https://github.com/WrightWuTW/ePy-Lite/blob/main/board_img/ePy-Lite_Board.jpg)
 # ### 硬體
 * MCU　Cortex M4F 192MHz M482
