@@ -24,12 +24,12 @@ Welcome to the ePy-Lite wiki!
 * Support BLE5.0 AT COMMAND
 
 # 韌體SDK
-*Support ARM Mbed OS V6.0
-*Support ARM Mbed Studio IDE free Compiler 
+* Support ARM Mbed OS V6.0
+* Support ARM Mbed Studio IDE free Compiler 
 
-#開發工具
-*USB update firmware
-*USB Serial Port debug 
+# 開發工具
+* USB update firmware
+* USB Serial Port debug 
 
 # 軟體搭配
 * Windows7/8/10  PyCode Editor
