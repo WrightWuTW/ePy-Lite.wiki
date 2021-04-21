@@ -183,6 +183,8 @@ uart.deinit() # turn off the UART bus
 
 
 ## SPI Function
+---
+等待更新
 
 ## RTC
 
@@ -197,6 +199,8 @@ while True:
 ```
 
 ## PowerDown
+---
+等待更新
 
 
 
