@@ -195,12 +195,12 @@ spi=SPI(sck=Pin.board.CLK0,miso=Pin.board.MISO, mosi=Pin.board.MOSI)
 buf=[0,15]
 spi.write(buf)
 ```
-## 超音波 Module HRC4
-單位 cm
+## 超音波 Module HCSR4
+單位 cm (0~50cm)
 ```python
 from machine import USonic
 sonic=USonic(0)
-sonic.distance()
+print (sonic.distance())
 ```
 
 ## RTC
