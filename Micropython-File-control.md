@@ -52,6 +52,7 @@ built-in open() function
 'some data'
 >>> f.close()
 ```
+```
 >>> f = open('data.txt')
 >>> f.read()
 'some data'
