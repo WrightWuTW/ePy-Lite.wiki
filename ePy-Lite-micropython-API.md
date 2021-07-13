@@ -36,8 +36,11 @@ key = Pin(Pin.board.P2,Pin.IN)
 key.irq(handler=key_callback, trigger=Pin.IRQ_FALLING)
 while True:
 	pass
-```	
-
+```
+### 關閉中斷函數
+```
+rtc.alarmcallback(None)	
+```
 ## 模擬訊號輸入
 12bit ADC 輸入，準度為10bit
 讀取到的範圍 為 0 ~ 2048
@@ -212,9 +215,25 @@ while True:
     machine.delay(1000)
 ```
 
-## PowerDown
 ---
-等待更新
+## 電源管理  PowerDown
+休眠 (deepsleep) , 搭配 RTC 喚醒
+```
+import machine
+from machine import RTC
+rtc=RTC()
+def alarmcb():
+    print('alarmcb')
+
+rtc.alarmcallback(alarmcb)
+rtc.datetime((2014, 5, 1, 4, 9, 0, 0, 0))
+rtc.alarm((2014, 5, 1, 4, 9, 0, 30, 0))
+print(rtc.datetime())
+machine.deepsleep()
+
+```
+
+
 
 
 
