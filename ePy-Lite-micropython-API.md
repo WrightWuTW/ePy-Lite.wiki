@@ -38,7 +38,7 @@ while True:
 	pass
 ```
 ### 關閉中斷函數
-```
+```python
 rtc.alarmcallback(None)	
 ```
 ## 模擬訊號輸入
@@ -61,7 +61,7 @@ print (val)
 - 彩色LED 連接器 (最多可外接 64個RGB彩色燈)
 
 ### 單色LED控制方法
-```
+```python
 from machine import LED
 r_led = LED('ledr')
 g_led = LED('ledg')
@@ -72,7 +72,7 @@ g_led.off()
 y_led.toggle() #切換狀態
 ```
 ### 彩色LED 控制方法
-```
+```python
 from machine import LED
 rgb_led = LED(LED.RGB)
 rgb_led.rgb_write(1 , 100 , 200 ,100) # 第一號RGB LED 顏色比例 R:G:B = 100:200:100 (最大255)
@@ -85,13 +85,13 @@ rgb_led.off() #全部關閉
 ### 讀取按鍵狀態
 按下為 True ，放開為 False
 
-```
+```python
 from machine import Switch
 sw = Switch('keya')
 print (sw.value())
 ```
 ### 使用中斷
-```
+```python
 from machine import Switch
 
 def key_callback():
@@ -138,7 +138,7 @@ for i in range (1,10):
 ## PWM
 四路 PWM 可以獨立控制
 
-```
+```python
 from machine import PWM,Pin 
 pwm0 = PWM(Pin.board.PWM0,freq=50,duty=50)  
 pwm0.duty(99) 
@@ -215,7 +215,7 @@ while True:
     machine.delay(1000)
 ```
 ### RTC 中斷與喚醒
-```
+```python
 from machine import RTC
 today = (2021,2,22,1,0,25,18,0) # (year,month,day,weekly,hour,min,sec,sub) 
 rtc = RTC()
@@ -266,18 +266,18 @@ while True:
 ### 設定 Timer 
 t = Timer( ID , freq = number) <- ID 0-3 ,number 頻率 次/Sec , 最高 12000000
   ex . 
-```
+```python
 tim = Timer(3,freq = 1)
 ```
 ### 設定中斷程式
 tim.callback (tick)  <-- tick 是中斷程式
-```
+```python
 def tick1(timer):
     ledR.toggle()
 tim1.callback(tick1)
 ```
 
-'''
+'''python
 from machine import LED
 from machine import Timer
 ledG = LED('ledg')
