@@ -271,6 +271,25 @@ while True:
     ledy.off()
     machine.standby()
 ```
+### RTC Callback 與 CPU stop 使用
+CPU Stop 時可除了可以搭配 GPIO 喚醒 ,也可以搭配 RTC Callback 來做為喚醒
+RTC tickcallback 一秒一次中斷
+```python
+from machine import RTC,LED,delay
+ledy =LED('ledy')
+rtc=RTC()
+def tick_cb():
+	ledy.toggle()
+
+rtc.datetime ((2021,7,21,2,4,12,3,1))
+rtc.tickcallback(tick_cb)
+
+while True:
+	delay (100)
+	machine.stop()
+```
+
+
 ## Timer 
 ### 設定 Timer 
 t = Timer( ID , freq = number) <- ID 0-3 ,number 頻率 次/Sec , 最高 12000000
@@ -312,3 +331,5 @@ tim2.callback(tick2)
 while True:
     pass
 ```
+
+
