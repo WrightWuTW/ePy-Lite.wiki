@@ -214,6 +214,27 @@ while True:
     print (rtc.datetime())
     machine.delay(1000)
 ```
+### RTC 中斷與喚醒
+```
+from machine import RTC
+today = (2021,2,22,1,0,25,18,0) # (year,month,day,weekly,hour,min,sec,sub) 
+rtc = RTC()
+def alarmcb():
+    print('alarm_callback')
+
+def tickcb():
+    print ('tickcallback')
+rtc.datetime(today)
+rtc.alarm((2021,2,22,1,0,25,20,0))
+rtc.tickcallback(tickcb)
+rtc.alarmcallback(alarmcb)
+
+while True:
+    print (rtc.datetime())
+    machine.delay(5000)
+    rtc.tickcallback()
+```
+
 
 ---
 ## 電源管理  PowerDown
@@ -228,7 +249,7 @@ while True:
     machine.stop()
     ledy.toggle()
 ``
-#### Standby 
+### Standby 
 Lite 完全停止, 透過 P6_MOSI 接GND重新開機
 
 ```python
@@ -241,6 +262,6 @@ while True:
     ledy.off()
     machine.standby()
 ```
-
+## Timer 
 
 
