@@ -37,8 +37,38 @@
 * sync() , 真正寫入 Flash
 
 # 檔案讀寫
+built-in open() function
+```python
+>>> f = open('data.txt', 'w')
+>>> f.write('some data')
+9
+>>> f.close()
+```
+### 讀檔案
 
+```
+>>> f = open('data.txt')
+>>> f.read()
+'some data'
+>>> f.close()
+```
+>>> f = open('data.txt')
+>>> f.read()
+'some data'
+>>> f.close()
+```
+Note that the default mode when opening a file is to open it in read-only mode, and as a text file. Specify 'wb' as the second argument to open() to open for writing in binary mode, and 'rb' to open for reading in binary mode.
 
+** r與r+區別：
+r只讀，r+讀寫，不建立
 
+w新建只寫，w+新建讀寫，二者都會將檔案內容清零
 
+（以w方式開啟，不能讀出。w+可讀寫）
+
+** w+與r+區別：
+
+r+：可讀可寫，若檔案不存在，報錯；w+: 可讀可寫，若檔案不存在，建立
+
+r+與a+區別：
 
