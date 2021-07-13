@@ -185,6 +185,15 @@ uart.deinit() # turn off the UART bus
 ```
 Lite 版上的  BLE 連接在  UART 1上 , buadrate = 115200
 使用方法與其他 UART相同
+### UART 可設定參數
+UART(1, baudrate=115200, bits=8, parity=None, stop=1 , timeout=2000, timeout_char=2, read_buf_len=64)
+* baudrate : <= 921600
+* Stop  : 1-2 bit
+* timeout: 讀取 第一個 字元timeout (ms)
+   wait for writing/reading the first character
+* timeout_char : 讀寫byte間  (ms)
+   wait between characters while writing or reading.
+* read_buf_len : 最大讀取緩衝區大小
 
 ## Software SPI Function
 ---
