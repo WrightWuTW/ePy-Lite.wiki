@@ -277,7 +277,7 @@ def tick1(timer):
 tim1.callback(tick1)
 ```
 
-'''python
+```python
 from machine import LED
 from machine import Timer
 ledG = LED('ledg')
@@ -302,7 +302,4 @@ tim2.callback(tick2)
  
 while True:
     pass
-
-'''
-
-
+```
