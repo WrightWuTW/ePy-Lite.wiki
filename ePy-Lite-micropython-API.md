@@ -103,7 +103,7 @@ while True:
 ## Servo
 支援四路獨立 Servo 控制 (P10_PWM3~P13_PWM0)
 
-```
+```python
 from machine import Servo,delay
 s1 = Servo(1)  # serve channel 1 is PWM0 , 2 is PWM1....4 is PWM3
 s2 = Servo(2)
@@ -153,7 +153,7 @@ pwm3.freq(500)
 ## I2C Function
 三組獨立硬體 I2C ，可當MASTER 或 SLAVE
 
-```
+```python
 from machine import I2C
 i2c0 = I2C(0,I2C.MASTER,baudrate = 400000) # SCL0 /SDA0 , 400K bps
 i2c0.send('abc',0x40) # i2c address is 0x40 send 'abc'
@@ -165,7 +165,7 @@ i2c0.deinit()
 ## UART
 有兩組 UART 可使用 UART0與UART3
 
-```
+```python
 from machine import UART
 
 uart= UART(3,115200,bits=8,parity=None, stop=1,timeout=20)
@@ -180,15 +180,29 @@ uart.writechar(42) # write 1 character
 uart.any() # returns the number of characters waiting
 uart.deinit() # turn off the UART bus
 ```
+Lite 版上的  BLE 連接在  UART 1上 , buadrate = 115200
+使用方法與其他 UART相同
 
-
-## SPI Function
+## Software SPI Function
 ---
-等待更新
+Software SPI , IO 可以任意使用 Lite 上面的 P0-P24 , CS 若需要使用，需要另外使用 Pin 控制 IO
+```python
+from machine import SPI,Pin
+spi=SPI(sck=Pin.board.CLK0,miso=Pin.board.MISO, mosi=Pin.board.MOSI)
+buf=[0,15]
+spi.write(buf)
+```
+## 超音波 Module HRC4
+單位 cm
+```python
+from machine import USonic
+sonic=USonic(0)
+sonic.distance()
+```
 
 ## RTC
 
-```
+```python
 from machine import RTC
 today = (2021,2,22,1,0,25,18,0) # (year,month,day,weekly,hour,min,sec,sub) 
 rtc = RTC()
