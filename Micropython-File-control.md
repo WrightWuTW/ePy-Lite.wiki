@@ -52,12 +52,6 @@ built-in open() function
 'some data'
 >>> f.close()
 ```
-```
->>> f = open('data.txt')
->>> f.read()
-'some data'
->>> f.close()
-```
 Note that the default mode when opening a file is to open it in read-only mode, and as a text file. Specify 'wb' as the second argument to open() to open for writing in binary mode, and 'rb' to open for reading in binary mode.
 
 ** r與r+區別：
