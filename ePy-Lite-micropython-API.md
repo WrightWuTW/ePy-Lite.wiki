@@ -239,7 +239,7 @@ while True:
 ---
 ## 電源管理  PowerDown
 ### CPU Stop
-'''python
+```python
 from machine import LED,Pin
 import machine 
 keya = Pin.board.KEYA
@@ -248,7 +248,7 @@ ledy = LED('ledy')
 while True:
     machine.stop()
     ledy.toggle()
-``
+```
 ### Standby 
 Lite 完全停止, 透過 P6_MOSI 接GND重新開機
 
