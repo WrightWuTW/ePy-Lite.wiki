@@ -217,23 +217,30 @@ while True:
 
 ---
 ## 電源管理  PowerDown
-休眠 (deepsleep) , 搭配 RTC 喚醒
+### CPU Stop
+'''python
+from machine import LED,Pin
+import machine 
+keya = Pin.board.KEYA
+keya.irq(handler=None,trigger=Pin.IRQ_RISING)
+ledy = LED('ledy')
+while True:
+    machine.stop()
+    ledy.toggle()
+``
+#### Standby 
+Lite 完全停止, 透過 P6_MOSI 接GND重新開機
+
+```python
+from machine import LED,Pin
+import machine,utime
+ledy = LED('ledy')
+ledy.on()
+while True:
+    utime.sleep(1)
+    ledy.off()
+    machine.standby()
 ```
-import machine
-from machine import RTC
-rtc=RTC()
-def alarmcb():
-    print('alarmcb')
-
-rtc.alarmcallback(alarmcb)
-rtc.datetime((2014, 5, 1, 4, 9, 0, 0, 0))
-rtc.alarm((2014, 5, 1, 4, 9, 0, 30, 0))
-print(rtc.datetime())
-machine.deepsleep()
-
-```
-
-
 
 
 
