@@ -200,9 +200,12 @@ UART(1, baudrate=115200, bits=8, parity=None, stop=1 , timeout=2000, timeout_cha
 Software SPI , IO 可以任意使用 Lite 上面的 P0-P24 , CS 若需要使用，需要另外使用 Pin 控制 IO
 ```python
 from machine import SPI,Pin
-spi=SPI(sck=Pin.board.CLK0,miso=Pin.board.MISO, mosi=Pin.board.MOSI)
+spi=SPI(baudrate = 500000, polarity=1, phase=0, bits=8,sck=Pin.board.CLK0,miso=Pin.board.MISO, mosi=Pin.board.MOSI)
 buf=[0,15]
 spi.write(buf)
+spi.read(nbyte)
+spi.readinto(buf)
+spi.write_readinto(write_buf, read_buf)
 ```
 ## 超音波 Module HCSR4
 單位 cm (0~50cm)
